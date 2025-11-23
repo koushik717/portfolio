@@ -1,0 +1,291 @@
+.experience {
+    padding: 150px 0;
+    background: transparent;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    position: relative;
+}
+
+.title {
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 6rem;
+    letter-spacing: -0.02em;
+    text-align: center;
+}
+
+.timeline {
+    position: relative;
+    padding: 2rem 0;
+}
+
+.lineContainer {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 3px;
+    transform: translateX(-50%);
+    z-index: 1;
+}
+
+.lineBackground {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: rgba(99, 102, 241, 0.2);
+    border-radius: 10px;
+}
+
+.lineProgress {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(180deg, #6366f1, #a855f7, #ec4899);
+    border-radius: 10px;
+    transform-origin: top;
+    box-shadow: 0 0 20px rgba(99, 102, 241, 0.6);
+}
+
+.timelineItem {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 6rem;
+    position: relative;
+    width: 100%;
+}
+
+.content {
+    width: 50%;
+    padding: 0 3rem;
+    position: relative;
+    z-index: 2;
+}
+
+.left .content {
+    text-align: right;
+    margin-right: auto;
+    padding-right: 4rem;
+}
+
+.right .content {
+    text-align: left;
+    margin-left: auto;
+    padding-left: 4rem;
+}
+
+.left {
+    flex-direction: row;
+}
+
+.right {
+    flex-direction: row-reverse;
+}
+
+.card {
+    background: var(--card-bg);
+    border: 2px solid var(--card-border);
+    border-radius: 24px;
+    padding: 2.5rem;
+    position: relative;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    backdrop-filter: blur(10px);
+}
+
+.educationCard {
+    border-color: rgba(168, 85, 247, 0.3);
+}
+
+.educationCard:hover {
+    border-color: #a855f7;
+    box-shadow: 0 20px 60px rgba(168, 85, 247, 0.3);
+    background: rgba(168, 85, 247, 0.05);
+}
+
+.workCard {
+    border-color: rgba(99, 102, 241, 0.3);
+}
+
+.workCard:hover {
+    border-color: #6366f1;
+    box-shadow: 0 20px 60px rgba(99, 102, 241, 0.3);
+    background: rgba(99, 102, 241, 0.05);
+}
+
+.cardHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.companyLogo {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--accent-color);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.badge {
+    padding: 0.4rem 1rem;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.educationBadge {
+    background: linear-gradient(135deg, rgba(168, 85, 247, 0.2), rgba(168, 85, 247, 0.1));
+    color: #c084fc;
+    border: 1px solid rgba(168, 85, 247, 0.3);
+}
+
+.workBadge {
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.2), rgba(99, 102, 241, 0.1));
+    color: #818cf8;
+    border: 1px solid rgba(99, 102, 241, 0.3);
+}
+
+.role {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 0.8rem;
+    line-height: 1.3;
+}
+
+.meta {
+    display: flex;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.period,
+.location {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+}
+
+.description {
+    list-style: none;
+    padding: 0;
+    margin-top: 1.5rem;
+}
+
+.description li {
+    color: var(--text-secondary);
+    margin-bottom: 0.8rem;
+    line-height: 1.7;
+    font-size: 0.95rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.8rem;
+}
+
+.checkIcon {
+    color: var(--accent-color);
+    margin-top: 0.3rem;
+    flex-shrink: 0;
+}
+
+.iconWrapper {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 70px;
+    height: 70px;
+    z-index: 10;
+}
+
+.iconCircle {
+    width: 100%;
+    height: 100%;
+    background: var(--bg-color);
+    border: 3px solid var(--accent-color);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.8rem;
+    color: var(--text-primary);
+    box-shadow: 0 0 30px rgba(99, 102, 241, 0.4);
+    transition: all 0.4s ease;
+    cursor: pointer;
+    position: relative;
+    z-index: 2;
+}
+
+.educationIcon {
+    border-color: #a855f7;
+    box-shadow: 0 0 30px rgba(168, 85, 247, 0.5);
+}
+
+.workIcon {
+    border-color: #6366f1;
+    box-shadow: 0 0 30px rgba(99, 102, 241, 0.5);
+}
+
+.iconPulse {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: var(--accent-color);
+    z-index: 1;
+}
+
+@media (max-width: 768px) {
+    .lineContainer {
+        left: 30px;
+    }
+
+    .timelineItem {
+        flex-direction: column !important;
+        align-items: flex-start;
+        margin-left: 30px;
+        padding-left: 30px;
+    }
+
+    .content {
+        width: 100%;
+        padding: 0 0 0 1rem !important;
+        margin: 0 !important;
+        text-align: left !important;
+    }
+
+    .iconWrapper {
+        left: 30px;
+        width: 50px;
+        height: 50px;
+    }
+
+    .iconCircle {
+        font-size: 1.3rem;
+    }
+
+    .card {
+        margin-top: 1rem;
+    }
+
+    .cardHeader {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
