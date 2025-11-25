@@ -16,7 +16,7 @@ const Hero = () => {
     }, []);
 
     const stats = [
-        { number: "3+", label: "Years Experience" },
+        { number: "3+", label: "Years Coding Experience" },
         { number: "10+", label: "Projects Built" },
         { number: "5+", label: "Technologies" },
     ];

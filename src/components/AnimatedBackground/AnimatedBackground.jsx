@@ -1,21 +1,32 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect } from 'react';
+import { motion, useMotionValue, useTransform } from 'framer-motion';
 import { FaReact, FaNodeJs, FaPython, FaAws, FaDocker, FaGithub, FaJava, FaJs } from 'react-icons/fa';
 import { SiMongodb, SiRedis, SiKubernetes, SiTensorflow, SiDjango, SiFastapi } from 'react-icons/si';
 import styles from './AnimatedBackground.module.css';
 
 const AnimatedBackground = () => {
-    const [mousePos, setMousePos] = useState({ x: 0.5, y: 0.5 });
+    const mouseX = useMotionValue(0);
+    const mouseY = useMotionValue(0);
 
     useEffect(() => {
         const handleMouseMove = (e) => {
-            setMousePos({
-                x: e.clientX / window.innerWidth,
-                y: e.clientY / window.innerHeight
-            });
+            const x = (e.clientX / window.innerWidth) - 0.5;
+            const y = (e.clientY / window.innerHeight) - 0.5;
+            mouseX.set(x);
+            mouseY.set(y);
         };
         window.addEventListener('mousemove', handleMouseMove);
         return () => window.removeEventListener('mousemove', handleMouseMove);
-    }, []);
+    }, [mouseX, mouseY]);
+
+    const orb1X = useTransform(mouseX, (x) => x * 50);
+    const orb1Y = useTransform(mouseY, (y) => y * 50);
+
+    const orb2X = useTransform(mouseX, (x) => x * -60);
+    const orb2Y = useTransform(mouseY, (y) => y * 60);
+
+    const orb3X = useTransform(mouseX, (x) => x * 30);
+    const orb3Y = useTransform(mouseY, (y) => y * -30);
 
     const floatingSkills = [
         { Icon: FaReact, color: '#61DAFB', delay: 0 },
@@ -40,24 +51,18 @@ const AnimatedBackground = () => {
             <div className={styles.darkBase}></div>
 
             {/* Interactive gradient orbs */}
-            <div
+            <motion.div
                 className={styles.orb1}
-                style={{
-                    transform: `translate(calc(-50% + ${mousePos.x * 50}px), calc(-50% + ${mousePos.y * 50}px))`
-                }}
-            ></div>
-            <div
+                style={{ x: orb1X, y: orb1Y }}
+            ></motion.div>
+            <motion.div
                 className={styles.orb2}
-                style={{
-                    transform: `translate(calc(-50% + ${mousePos.x * -60}px), calc(-50% + ${mousePos.y * 60}px))`
-                }}
-            ></div>
-            <div
+                style={{ x: orb2X, y: orb2Y }}
+            ></motion.div>
+            <motion.div
                 className={styles.orb3}
-                style={{
-                    transform: `translate(calc(-50% + ${mousePos.x * 30}px), calc(-50% + ${mousePos.y * -30}px))`
-                }}
-            ></div>
+                style={{ x: orb3X, y: orb3Y }}
+            ></motion.div>
 
             {/* Floating tech skills */}
             <div className={styles.floatingSkills}>

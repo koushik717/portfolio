@@ -42,7 +42,7 @@ const Contact = () => {
         <section id="contact" className={styles.contact}>
             {/* Floating Particles */}
             <div className={styles.particlesContainer}>
-                {[...Array(15)].map((_, i) => (
+                {[...Array(8)].map((_, i) => (
                     <motion.div
                         key={i}
                         className={styles.floatingParticle}

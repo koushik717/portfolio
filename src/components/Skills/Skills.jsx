@@ -128,7 +128,7 @@ const Skills = () => {
                                                 {getCategoryIcon(skill.category)}
                                             </div>
 
-                                            {/* Liquid Fill Effect */}
+                                            {/* Liquid Fill Effect - Only render when hovered to save performance */}
                                             <motion.div
                                                 className={styles.liquidFill}
                                                 initial={{ height: 0 }}
@@ -140,9 +140,13 @@ const Skills = () => {
                                                     background: `linear-gradient(180deg, ${getCategoryColor(skill.category)}dd, ${getCategoryColor(skill.category)})`
                                                 }}
                                             >
-                                                <div className={styles.wave}></div>
-                                                <div className={styles.wave} style={{ animationDelay: '-0.5s', opacity: 0.7 }}></div>
-                                                <div className={styles.wave} style={{ animationDelay: '-1s', opacity: 0.5 }}></div>
+                                                {isHovered && (
+                                                    <>
+                                                        <div className={styles.wave}></div>
+                                                        <div className={styles.wave} style={{ animationDelay: '-0.5s', opacity: 0.7 }}></div>
+                                                        <div className={styles.wave} style={{ animationDelay: '-1s', opacity: 0.5 }}></div>
+                                                    </>
+                                                )}
                                             </motion.div>
 
                                             {/* Content */}
@@ -169,11 +173,11 @@ const Skills = () => {
                                                 )}
                                             </AnimatePresence>
 
-                                            {/* Particle Burst */}
+                                            {/* Particle Burst - Reduced count for performance */}
                                             <AnimatePresence>
                                                 {isHovered && (
                                                     <>
-                                                        {[...Array(12)].map((_, i) => (
+                                                        {[...Array(6)].map((_, i) => (
                                                             <motion.div
                                                                 key={i}
                                                                 className={styles.particle}
@@ -181,13 +185,13 @@ const Skills = () => {
                                                                 initial={{ scale: 0, x: 0, y: 0, opacity: 1 }}
                                                                 animate={{
                                                                     scale: [0, 1, 0.5, 0],
-                                                                    x: Math.cos((i / 12) * Math.PI * 2) * 70,
-                                                                    y: Math.sin((i / 12) * Math.PI * 2) * 70,
+                                                                    x: Math.cos((i / 6) * Math.PI * 2) * 60,
+                                                                    y: Math.sin((i / 6) * Math.PI * 2) * 60,
                                                                     opacity: [1, 0.8, 0.4, 0]
                                                                 }}
                                                                 exit={{ scale: 0, opacity: 0 }}
                                                                 transition={{
-                                                                    duration: 0.8,
+                                                                    duration: 0.6,
                                                                     ease: "easeOut",
                                                                     delay: i * 0.02
                                                                 }}
@@ -197,11 +201,11 @@ const Skills = () => {
                                                 )}
                                             </AnimatePresence>
 
-                                            {/* Sparkle Effect */}
+                                            {/* Sparkle Effect - Reduced count */}
                                             <AnimatePresence>
                                                 {isHovered && (
                                                     <>
-                                                        {[...Array(5)].map((_, i) => (
+                                                        {[...Array(3)].map((_, i) => (
                                                             <motion.div
                                                                 key={`sparkle-${i}`}
                                                                 className={styles.sparkle}
